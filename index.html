@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="أداة عربية مجانية لإنشاء وتعديل ملفات PDF من الصور"
+    />
+    <title>صور إلى PDF</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="العودة إلى البداية">
+        <span class="brand-icon">PDF</span>
+        <span>صور إلى PDF</span>
+      </a>
+      <span class="privacy-note">خصوصية تامة · المعالجة داخل جهازك</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <span class="eyebrow">أداة مجانية وسريعة</span>
+        <h1>حوّل صورك إلى <span>ملف PDF</span></h1>
+        <p>
+          أضف الصور من الاستديو، رتبها كما تريد، ثم نزّل ملف PDF جاهزاً في
+          ثوانٍ.
+        </p>
+      </section>
+
+      <section class="workspace" aria-label="مساحة إنشاء ملف PDF">
+        <div id="emptyState" class="empty-state">
+          <div class="upload-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 16V4m0 0L7 9m5-5 5 5M5 20h14" />
+            </svg>
+          </div>
+          <h2>اختر الصور من الاستديو</h2>
+          <p>يمكنك اختيار عدة صور دفعة واحدة · JPG وPNG وWEBP</p>
+          <button id="addImagesButton" class="primary-button" type="button">
+            إضافة صور
+          </button>
+          <input
+            id="fileInput"
+            type="file"
+            accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
+            multiple
+            hidden
+          />
+        </div>
+
+        <div id="editor" class="editor" hidden>
+          <div class="toolbar">
+            <div>
+              <h2>صورك</h2>
+              <p id="imageCount" aria-live="polite"></p>
+            </div>
+            <button id="addMoreButton" class="secondary-button" type="button">
+              + إضافة المزيد
+            </button>
+          </div>
+
+          <div id="dropZone" class="drop-zone">
+            <div id="imageGrid" class="image-grid"></div>
+            <p class="drag-help">اسحب الصور لتغيير ترتيبها</p>
+          </div>
+
+          <div class="settings">
+            <label>
+              حجم الصفحة
+              <select id="pageSize">
+                <option value="a4">A4</option>
+                <option value="letter">Letter</option>
+              </select>
+            </label>
+            <label>
+              اتجاه الصفحة
+              <select id="orientation">
+                <option value="portrait">عمودي</option>
+                <option value="landscape">أفقي</option>
+              </select>
+            </label>
+            <label>
+              هامش الصفحة
+              <select id="margin">
+                <option value="0">بدون هامش</option>
+                <option value="10">صغير</option>
+                <option value="20" selected>متوسط</option>
+              </select>
+            </label>
+          </div>
+
+          <button id="downloadButton" class="download-button" type="button">
+            تنزيل ملف PDF
+          </button>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="features" aria-label="مميزات الأداة">
+        <article>
+          <span>01</span>
+          <h3>خصوصية تامة</h3>
+          <p>تُعالج الصور داخل متصفحك ولا تُرفع إلى أي خادم.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>ترتيب مرن</h3>
+          <p>اسحب الصور لترتيبها بالطريقة التي تناسبك.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>جاهز للطباعة</h3>
+          <p>أنشئ PDF بجودة مناسبة للطباعة والمشاركة.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <p>أداة مجانية تعمل بالكامل داخل متصفحك.</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
