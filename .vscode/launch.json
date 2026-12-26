@@ -1,0 +1,22 @@
+{
+    // استخدم IntelliSense لمعرفة المزيد عن السمات الممكنة.
+    // أشر لعرض وصف السمات الموجودة.
+    // لمزيد من المعلومات، قم بزيارة: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Attach to Chrome",
+            "port": 9222,
+            "request": "attach",
+            "type": "chrome",
+            "webRoot": "${workspaceFolder}"
+        },
+        com
+        {
+            "type": "node-terminal",
+            "name": "طرفية تصحيح جافا سكربت",
+            "request": "launch",
+            "cwd": "${workspaceFolder}"
+        }
+    ]
+}
