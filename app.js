@@ -7,13 +7,21 @@ const imageGrid = document.getElementById("imageGrid");
 const imageCount = document.getElementById("imageCount");
 const dropZone = document.getElementById("dropZone");
 const downloadButton = document.getElementById("downloadButton");
+const finishButton = document.getElementById("finishButton");
+const editButton = document.getElementById("editButton");
+const finalStep = document.getElementById("finalStep");
+const finalOrder = document.getElementById("finalOrder");
 const status = document.getElementById("status");
+const finalStatus = document.getElementById("finalStatus");
 const pageSize = document.getElementById("pageSize");
 const orientation = document.getElementById("orientation");
 const margin = document.getElementById("margin");
+const suggestionText = document.getElementById("suggestionText");
+const applySuggestionButton = document.getElementById("applySuggestionButton");
 
 let images = [];
 let draggedId = null;
+let suggestion = null;
 
 addImagesButton.addEventListener("click", () => fileInput.click());
 addMoreButton.addEventListener("click", () => fileInput.click());
@@ -94,6 +102,7 @@ function render() {
   emptyState.hidden = images.length > 0;
   editor.hidden = images.length === 0;
   imageCount.textContent = `${images.length} ${images.length === 1 ? "صورة" : "صور"}`;
+  updateSuggestion();
   imageGrid.replaceChildren();
 
   images.forEach((image, index) => {
@@ -148,6 +157,27 @@ function render() {
   });
 }
 
+function updateSuggestion() {
+  const portraitImages = images.filter((image) => image.height > image.width);
+  const landscapeImages = images.filter((image) => image.width > image.height);
+
+  if (portraitImages.length > landscapeImages.length) {
+    suggestion = { orientation: "portrait", margin: "20" };
+    suggestionText.textContent =
+      "معظم صورك عمودية. الاتجاه العمودي والهامش المتوسط يعطيان نتيجة أنظف.";
+  } else if (landscapeImages.length > portraitImages.length) {
+    suggestion = { orientation: "landscape", margin: "10" };
+    suggestionText.textContent =
+      "معظم صورك أفقية. الاتجاه الأفقي والهامش الصغير يحافظان على تفاصيلها.";
+  } else {
+    suggestion = { orientation: "portrait", margin: "20" };
+    suggestionText.textContent =
+      "صورك متنوعة. الاتجاه العمودي مناسب للتجميع والتشارك.";
+  }
+
+  applySuggestionButton.hidden = false;
+}
+
 function makeActionButton(label, handler) {
   const button = document.createElement("button");
   button.type = "button";
@@ -166,16 +196,84 @@ function reorderImages(fromId, toId) {
   render();
 }
 
+finishButton.addEventListener("click", showFinalStep);
+editButton.addEventListener("click", showEditor);
 downloadButton.addEventListener("click", createPdf);
+
+applySuggestionButton.addEventListener("click", () => {
+  if (!suggestion) return;
+  orientation.value = suggestion.orientation;
+  margin.value = suggestion.margin;
+  setStatus("تم تطبيق الاقتراح الذكي.");
+});
+
+function showFinalStep() {
+  editor.hidden = true;
+  finalStep.hidden = false;
+  finalStatus.textContent = "";
+  renderFinalOrder();
+  finalStep.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function showEditor() {
+  finalStep.hidden = true;
+  editor.hidden = false;
+  finalStatus.textContent = "";
+  editor.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function renderFinalOrder() {
+  finalOrder.replaceChildren();
+
+  images.forEach((image, index) => {
+    const item = document.createElement("article");
+    item.className = "final-order-item";
+
+    const preview = document.createElement("img");
+    preview.src = image.dataUrl;
+    preview.alt = image.name;
+    preview.style.transform = `rotate(${image.rotation}deg)`;
+
+    const details = document.createElement("div");
+    details.className = "final-order-details";
+    const title = document.createElement("strong");
+    title.textContent = `صفحة ${index + 1}`;
+    const name = document.createElement("span");
+    name.textContent = image.name;
+    details.append(title, name);
+
+    const controls = document.createElement("div");
+    controls.className = "order-controls";
+    const earlier = makeActionButton("↑", () => moveImage(index, -1));
+    const later = makeActionButton("↓", () => moveImage(index, 1));
+    earlier.disabled = index === 0;
+    later.disabled = index === images.length - 1;
+    earlier.setAttribute("aria-label", `نقل ${image.name} إلى صفحة سابقة`);
+    later.setAttribute("aria-label", `نقل ${image.name} إلى صفحة لاحقة`);
+    controls.append(earlier, later);
+
+    item.append(preview, details, controls);
+    finalOrder.append(item);
+  });
+}
+
+function moveImage(index, direction) {
+  const targetIndex = index + direction;
+  if (targetIndex < 0 || targetIndex >= images.length) return;
+  [images[index], images[targetIndex]] = [images[targetIndex], images[index]];
+  render();
+  renderFinalOrder();
+}
 
 async function createPdf() {
   if (!window.jspdf?.jsPDF) {
-    setStatus("تعذّر تحميل مكتبة PDF. تحقق من الاتصال بالإنترنت وحاول مجدداً.");
+    finalStatus.textContent =
+      "تعذّر تحميل مكتبة PDF. تحقق من الاتصال بالإنترنت وحاول مجدداً.";
     return;
   }
 
   downloadButton.disabled = true;
-  setStatus("جارٍ إنشاء ملف PDF...");
+  finalStatus.textContent = "جارٍ إنشاء ملف PDF...";
 
   try {
     const { jsPDF } = window.jspdf;
@@ -210,10 +308,10 @@ async function createPdf() {
     }
 
     doc.save("صور-الى-pdf.pdf");
-    setStatus("تم إنشاء ملف PDF وتنزيله.");
+    finalStatus.textContent = "تم إنشاء ملف PDF وتنزيله.";
   } catch (error) {
     console.error(error);
-    setStatus("حدث خطأ أثناء إنشاء PDF. حاول مرة أخرى.");
+    finalStatus.textContent = "حدث خطأ أثناء إنشاء PDF. حاول مرة أخرى.";
   } finally {
     downloadButton.disabled = false;
   }

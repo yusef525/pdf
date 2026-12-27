@@ -72,6 +72,19 @@
             <p class="drag-help">اسحب الصور لتغيير ترتيبها</p>
           </div>
 
+          <aside id="suggestions" class="suggestions" aria-label="اقتراحات ذكية">
+            <div>
+              <span class="suggestion-icon">✦</span>
+              <div>
+                <h3>اقتراحات لملف أفضل</h3>
+                <p id="suggestionText">سنقترح عليك أفضل إعدادات بعد إضافة الصور.</p>
+              </div>
+            </div>
+            <button id="applySuggestionButton" type="button" hidden>
+              تطبيق الاقتراح
+            </button>
+          </aside>
+
           <div class="settings">
             <label>
               حجم الصفحة
@@ -97,10 +110,28 @@
             </label>
           </div>
 
-          <button id="downloadButton" class="download-button" type="button">
-            تنزيل ملف PDF
+          <button id="finishButton" class="finish-button" type="button">
+            إنهاء التصميم ومراجعة الملف
           </button>
           <p id="status" class="status" role="status" aria-live="polite"></p>
+        </div>
+
+        <div id="finalStep" class="final-step" hidden>
+          <span class="eyebrow">الخطوة الأخيرة</span>
+          <h2>ملفك جاهز للمراجعة</h2>
+          <p>راجع ترتيب الصفحات قبل التحميل. يمكنك تعديله الآن أو العودة للتصميم.</p>
+
+          <div id="finalOrder" class="final-order" aria-label="ترتيب صفحات PDF"></div>
+
+          <div class="final-actions">
+            <button id="editButton" class="secondary-button" type="button">
+              تعديل التصميم
+            </button>
+            <button id="downloadButton" class="download-button" type="button">
+              تحميل ملف PDF
+            </button>
+          </div>
+          <p id="finalStatus" class="status" role="status" aria-live="polite"></p>
         </div>
       </section>
 
