@@ -14,7 +14,7 @@
       href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=3" />
   </head>
   <body>
     <header class="site-header">
@@ -33,6 +33,11 @@
           أضف الصور من الاستديو، رتبها كما تريد، ثم نزّل ملف PDF جاهزاً في
           ثوانٍ.
         </p>
+        <ol class="steps" aria-label="خطوات إنشاء الملف">
+          <li class="current"><span>1</span> إضافة الصور</li>
+          <li><span>2</span> التصميم والمراجعة</li>
+          <li><span>3</span> تحميل PDF</li>
+        </ol>
       </section>
 
       <section class="workspace" aria-label="مساحة إنشاء ملف PDF">
@@ -121,6 +126,7 @@
           <h2>ملفك جاهز للمراجعة</h2>
           <p>راجع ترتيب الصفحات قبل التحميل. يمكنك تعديله الآن أو العودة للتصميم.</p>
 
+          <p class="final-drag-help">اسحب الصفحات لتغيير ترتيبها، أو استخدم الأسهم.</p>
           <div id="finalOrder" class="final-order" aria-label="ترتيب صفحات PDF"></div>
 
           <div class="final-actions">
@@ -158,7 +164,10 @@
       <p>أداة مجانية تعمل بالكامل داخل متصفحك.</p>
     </footer>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="app.js"></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
+      onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js'"
+    ></script>
+    <script src="app.js?v=3"></script>
   </body>
 </html>

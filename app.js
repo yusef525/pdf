@@ -21,6 +21,7 @@ const applySuggestionButton = document.getElementById("applySuggestionButton");
 
 let images = [];
 let draggedId = null;
+let finalDraggedId = null;
 let suggestion = null;
 
 addImagesButton.addEventListener("click", () => fileInput.click());
@@ -64,7 +65,7 @@ async function addFiles(fileList) {
       const dataUrl = await readFile(file);
       const dimensions = await getDimensions(dataUrl);
       images.push({
-        id: crypto.randomUUID(),
+        id: createId(),
         name: file.name,
         dataUrl,
         width: dimensions.width,
@@ -74,10 +75,18 @@ async function addFiles(fileList) {
     } catch {
       setStatus(`تعذّر فتح الصورة: ${file.name}`);
     }
+
   }
 
   render();
   setStatus(images.length ? "" : "تعذّر فتح الصور المختارة.");
+}
+
+function createId() {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+  return `image-${Date.now()}-${Math.random().toString(16).slice(2)}`;
 }
 
 function readFile(file) {
@@ -100,7 +109,9 @@ function getDimensions(dataUrl) {
 
 function render() {
   emptyState.hidden = images.length > 0;
-  editor.hidden = images.length === 0;
+  if (finalStep.hidden) {
+    editor.hidden = images.length === 0;
+  }
   imageCount.textContent = `${images.length} ${images.length === 1 ? "صورة" : "صور"}`;
   updateSuggestion();
   imageGrid.replaceChildren();
@@ -228,6 +239,8 @@ function renderFinalOrder() {
   images.forEach((image, index) => {
     const item = document.createElement("article");
     item.className = "final-order-item";
+    item.draggable = true;
+    item.dataset.id = image.id;
 
     const preview = document.createElement("img");
     preview.src = image.dataUrl;
@@ -254,6 +267,23 @@ function renderFinalOrder() {
 
     item.append(preview, details, controls);
     finalOrder.append(item);
+
+    item.addEventListener("dragstart", () => {
+      finalDraggedId = image.id;
+      item.classList.add("dragging");
+    });
+
+    item.addEventListener("dragend", () => {
+      finalDraggedId = null;
+      item.classList.remove("dragging");
+    });
+
+    item.addEventListener("dragover", (event) => event.preventDefault());
+    item.addEventListener("drop", (event) => {
+      event.preventDefault();
+      reorderImages(finalDraggedId, image.id);
+      renderFinalOrder();
+    });
   });
 }
 
@@ -323,6 +353,10 @@ function normalizeImage(image) {
     source.onload = () => {
       const canvas = document.createElement("canvas");
       const context = canvas.getContext("2d");
+      if (!context) {
+        reject(new Error("لا يدعم المتصفح معالجة الصور."));
+        return;
+      }
       const rotation = image.rotation;
       const swap = rotation % 180 !== 0;
 

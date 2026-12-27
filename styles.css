@@ -105,6 +105,59 @@ h1 span {
   margin: 0;
 }
 
+.steps {
+  max-width: 650px;
+  margin: 28px auto 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  list-style: none;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.steps li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+}
+
+.steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 15px;
+  right: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--line);
+  z-index: 0;
+}
+
+.steps span {
+  position: relative;
+  z-index: 1;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: var(--cream);
+  font-weight: 700;
+}
+
+.steps .current {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.steps .current span {
+  border-color: var(--green);
+  background: var(--green);
+  color: white;
+}
+
 .workspace {
   background: var(--white);
   border: 1px solid var(--line);
@@ -400,6 +453,13 @@ h1 span {
   text-align: right;
 }
 
+.final-drag-help {
+  max-width: 720px;
+  margin: -10px auto 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
 .final-order-item {
   display: grid;
   grid-template-columns: 70px 1fr auto;
@@ -409,6 +469,10 @@ h1 span {
   border: 1px solid var(--line);
   border-radius: 12px;
   background: #fbfcfb;
+}
+
+.final-order-item.dragging {
+  opacity: 0.45;
 }
 
 .final-order-item img {
@@ -521,6 +585,10 @@ footer {
 
   .hero p {
     font-size: 17px;
+  }
+
+  .steps {
+    font-size: 12px;
   }
 
   .editor {
